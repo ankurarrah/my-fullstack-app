@@ -1,0 +1,37 @@
+# Windsurf Rules - My Fullstack App
+
+## Project
+
+Fullstack monorepo: React Native (TypeScript) frontend + Python (FastAPI) backend with AI/ML (PyTorch, Transformers).
+
+## Commands
+
+- Frontend: `cd frontend && npm install`, `npm start`, `npm test`, `npm run lint`
+- Backend: `cd backend && pip install -r requirements.txt`, `python app/main.py`, `pytest`, `black .`, `mypy .`
+- Docker: `docker-compose up --build`
+
+## Frontend (frontend/)
+
+- TypeScript strict mode - avoid `any`
+- Functional components + hooks only
+- 2-space indent, 80-char width, single quotes, trailing commas
+- Path aliases: @components, @screens, @hooks, @services, @navigation, @types, @utils
+- Tests in `frontend/__tests__/*.test.tsx` using Jest
+- API calls through `src/services/apiClient.ts` via `useApi` hook
+
+## Backend (backend/)
+
+- Python 3.8+, FastAPI (not Flask)
+- Type hints on all functions
+- Black (88 chars), isort, flake8, mypy
+- Pydantic models for validation (`app/models/schema.py`)
+- Business logic in `app/services/`, routes in `app/routes/`
+- AI/ML code in `ai/` directory
+- Tests in `tests/test_*.py` using pytest
+
+## Security
+
+- No secrets in code - use env vars
+- Parameterized DB queries only
+- Validate inputs at API boundaries
+- HTTPS for external calls

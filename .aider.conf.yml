@@ -1,0 +1,29 @@
+# Aider Configuration
+# See: https://aider.chat/docs/config/aider-conf.html
+#
+# This is a shared template. For personal settings, override in ~/.aider.conf.yml
+
+# Model (uncomment and set your preferred model)
+# model: claude-sonnet-4-20250514
+
+# Git settings
+auto-commits: true
+attribute-co-authored-by: true
+
+# Linting - run after edits
+# lint-cmd:
+#   - python: cd backend && black --check . && flake8 . && mypy .
+#   - javascript: cd frontend && npm run lint
+#   - typescript: cd frontend && npm run lint
+
+# Testing - run after edits
+# test-cmd: cd backend && pytest && cd ../frontend && npm test
+
+# Files to always include as read-only context
+# read:
+#   - AGENTS.md
+#   - .env.example
+
+# Output
+pretty: true
+stream: true

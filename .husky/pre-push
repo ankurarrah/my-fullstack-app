@@ -1,0 +1,21 @@
+#!/bin/sh
+# This hook is triggered before pushing to the remote repository.
+# Ensure that all tests pass before allowing the push.
+
+# Run frontend tests
+cd frontend
+npm test -- --watchAll=false
+FRONTEND_TEST_RESULT=$?
+
+# Run backend tests
+cd ../backend
+pytest
+BACKEND_TEST_RESULT=$?
+
+if [ $FRONTEND_TEST_RESULT -ne 0 ] || [ $BACKEND_TEST_RESULT -ne 0 ]; then
+  echo "Tests failed. Push aborted."
+  exit 1
+fi
+
+echo "All tests passed. Proceeding with push."
+exit 0
